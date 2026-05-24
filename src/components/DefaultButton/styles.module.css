@@ -1,0 +1,30 @@
+.button {
+    border: none;
+    background: var(--primary);
+    color: var(--text-over-primary);
+    border-radius: .8rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22rem;
+
+    padding: .8rem;
+    margin: 3.2rem 0;
+    cursor: pointer;
+    transition: all 0.1s ease-in-out;
+}
+
+.button:hover {
+    filter: brightness(80%);
+}
+
+.green {
+    background: var(--primary);
+    color: var(--text-over-primary);
+}
+
+.red {
+    background: var(--error);
+    color: var(--text-over-error);
+}
