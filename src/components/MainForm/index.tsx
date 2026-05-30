@@ -4,6 +4,7 @@ import { DefaultInput } from "../DefaultInput";
 import { Cycles } from "../Cycles";
 
 export function MainForm() {
+
   return (
     <form className="form" action="">
       <div className="formRow">
@@ -16,7 +17,9 @@ export function MainForm() {
       </div>
 
       <div className="formRow">
-        <p>Lorem ipsum dolor sit.</p>
+        <p>
+          Próximo intervalo será de 25 minutos
+        </p>
       </div>
 
       <div className="formRow">
