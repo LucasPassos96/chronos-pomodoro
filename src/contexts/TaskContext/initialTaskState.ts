@@ -5,7 +5,7 @@ export const initialTaskState: TaskStateModel = {
   secondsRemaining: 0,
   formattedSecondsRemaining: "00:00",
   activeTask: null,
-  currentCycle: 0,
+  currentCycle: 0,  //vai de 1 a 8, depois volta pra 1
   config: {
     workTime: 25,
     shortBreakTime: 5,
