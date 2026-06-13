@@ -16,7 +16,7 @@ export function MainForm() {
   const taskNameInput = useRef<HTMLInputElement>(null);
   const { state, setState } = useTaskContext();
 
-  //ciclos
+  // ciclos
   const nextCycle = getNextCycle(state.currentCycle);
   const nextCycleType = getNextCycleType(nextCycle);
 
@@ -26,6 +26,7 @@ export function MainForm() {
     if (taskNameInput.current === null) return;
 
     const taskName = taskNameInput.current.value.trim();
+
     if (!taskName) {
       alert("Digite o nome da tarefa!");
       return;
@@ -46,12 +47,33 @@ export function MainForm() {
     setState((prevState) => {
       return {
         ...prevState,
-        config: { ...prevState.config }, //esse objeto nao esta sendo mudado no novo state, nao precisaria estar aqui pq ja vem no prevState de cima, mas pode colocar so pra ver todas variaveis do estado
+        config: { ...prevState.config },
         activeTask: newTask,
         currentCycle: nextCycle,
-        secondsRemaining: secondsRemaining, //conferir
+        secondsRemaining: secondsRemaining,
         formattedSecondsRemaining: formatSecondsToMinutes(secondsRemaining),
         tasks: [...prevState.tasks, newTask],
+      };
+    });
+  }
+
+  function handleInterruptTask() {
+    setState((prevState) => {
+      return {
+        ...prevState,
+        activeTask: null,
+        secondsRemaining: 0,
+        formattedSecondsRemaining: "00:00",
+        tasks: prevState.tasks.map((task) => {
+          if (prevState.activeTask && prevState.activeTask.id === task.id) {
+            return {
+              ...task,
+              interruptDate: Date.now(),
+            };
+          }
+
+          return task;
+        }),
       };
     });
   }
@@ -65,7 +87,7 @@ export function MainForm() {
           labelText="Task"
           placeholder="Digite algo"
           ref={taskNameInput}
-          disabled={ !!state.activeTask }
+          disabled={!!state.activeTask}
         />
       </div>
 
@@ -80,22 +102,25 @@ export function MainForm() {
       )}
 
       <div className="formRow">
-
-        { !state.activeTask ? (
-          <DefaultButton icon={<PlayCircleIcon size={32} />} 
+        {!state.activeTask ? (
+          <DefaultButton
+            icon={<PlayCircleIcon size={32} />}
             type="submit"
-            aria-label="Iniciar Nova Tarefa" 
+            aria-label="Iniciar Nova Tarefa"
             title="Iniciar Nova Tarefa"
+            key="playButton"
           />
-        ): (
-          <DefaultButton icon={<StopCircleIcon size={32} />} 
-          type="button"
-          aria-label="Parar Tarefa" 
-          title="Parar Tarefa"
-          color="red"
+        ) : (
+          <DefaultButton
+            icon={<StopCircleIcon size={32} />}
+            type="button"
+            aria-label="Parar Tarefa"
+            title="Parar Tarefa"
+            color="red"
+            onClick={handleInterruptTask}
+            key="pauseButton"
           />
         )}
-        
       </div>
     </form>
   );
